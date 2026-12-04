@@ -1,5 +1,7 @@
 package halotukozak.mrpc.codec
 
+import language.experimental.captureChecking
+
 import org.scalacheck.{Arbitrary, Gen}
 import org.scalacheck.Prop.forAll
 import halotukozak.mrpc.codec.LeafCodecFixture.{roundTrip, User}

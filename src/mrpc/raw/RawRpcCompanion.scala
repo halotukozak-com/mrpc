@@ -1,6 +1,8 @@
 package halotukozak.mrpc
 package raw
 
+import language.experimental.captureChecking
+
 import halotukozak.made.Done
 import halotukozak.commons.containsOnly
 import halotukozak.mrpc.conv.{AsRaw, AsRawReal, AsReal}

@@ -1,6 +1,8 @@
 package halotukozak.mrpc
 package derive
 
+import language.experimental.captureChecking
+
 import halotukozak.mrpc.derive.SampleApi.*
 import halotukozak.mrpc.raw.RawRpc
 import org.scalacheck.{Arbitrary, Gen}

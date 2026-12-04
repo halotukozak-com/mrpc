@@ -1,5 +1,7 @@
 package halotukozak.mrpc.codec
 
+import language.experimental.captureChecking
+
 import halotukozak.mcodec.{Json, MCodec}
 import halotukozak.mrpc.conv.{AsRaw, AsReal}
 

@@ -1,6 +1,8 @@
 package halotukozak.mrpc
 package derive
 
+import language.experimental.captureChecking
+
 import scala.annotation.switch
 import scala.quoted.*
 

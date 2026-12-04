@@ -1,5 +1,7 @@
 package halotukozak.mrpc.raw
 
+import language.experimental.captureChecking
+
 import halotukozak.mrpc.conv.{AsRaw, AsReal}
 
 class RawRpcCompanionSuite extends munit.FunSuite:

@@ -1,6 +1,8 @@
 package halotukozak.mrpc
 package derive
 
+import language.experimental.captureChecking
+
 import halotukozak.commons.*
 import halotukozak.made.*
 import halotukozak.made.annotation.MetaAnnotation
