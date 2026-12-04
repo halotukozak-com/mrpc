@@ -21,6 +21,7 @@ Checked with the Scala version in `project.scala` (3.9.0-RC4). Every file not li
 | `src/mrpc/conv/AsReal.scala` | [Instances that capture functions](#instances-that-capture-functions) |
 | `src/mrpc/conv/AsRawReal.scala` | [Instances that capture functions](#instances-that-capture-functions) |
 | `src/mrpc/derive/AsRawDerivation.scala` | [Instances that capture functions](#instances-that-capture-functions) |
+| `src/mrpc/derive/Handler.scala` | [Scaladoc cannot render capture-checked function aliases](#scaladoc-cannot-render-capture-checked-function-aliases) |
 | `src/mrpc/derive/MetadataDerivation.scala` | [`containsOnly` given override is by-name](#containsonly-given-override-is-by-name) |
 
 ### Tests
@@ -69,6 +70,15 @@ rejected:
 ```
 error overriding given instance given_containsOnly_Ops_DoneOperation in trait Trait of type Ops containsOnly DoneOperation;
   given instance given_containsOnly_Ops_DoneOperation of type -> Ops containsOnly DoneOperation needs to be a stable, immutable value
+```
+
+### Scaladoc cannot render capture-checked function aliases
+
+`Handler.scala` compiles under capture checking, but Scaladoc (which CI runs) then fails on the opaque aliases
+`EmptyHandler = () => Any` and `NonEmptyHandler = ArgsOf[Plan] => Any`:
+
+```
+Cannot emit function arrow: expected a (Context)Function* or Impure(Context)Function*, but got: Handler$package.EmptyHandler
 ```
 
 ### made derivations do not type

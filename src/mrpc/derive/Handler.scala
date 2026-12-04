@@ -1,7 +1,8 @@
 package halotukozak.mrpc
 package derive
 
-import language.experimental.captureChecking
+// capture checking is off here: Scaladoc cannot render the capture-checked function types behind the
+// `EmptyHandler` / `NonEmptyHandler` opaque aliases ("Cannot emit function arrow") (see CAPTURE_CHECKING.md)
 
 import halotukozak.mrpc.conv.{AsRaw, AsReal}
 import halotukozak.mrpc.raw.{RawInvocation, RawRpc}
