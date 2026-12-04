@@ -2,6 +2,7 @@ package halotukozak.mrpc
 package derive
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import halotukozak.mrpc.derive.SampleApi.*
 import halotukozak.mrpc.raw.RawRpc

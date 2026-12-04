@@ -1,6 +1,7 @@
 package halotukozak.mrpc.meta
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 /**
  * Compile-time negative tests for the metadata DSL. Uses munit's `compileErrors`, which compiles a

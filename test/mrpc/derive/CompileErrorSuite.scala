@@ -1,6 +1,7 @@
 package halotukozak.mrpc.derive
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 /**
  * Compile-time negative tests. Uses munit's `compileErrors`, which compiles a source string and

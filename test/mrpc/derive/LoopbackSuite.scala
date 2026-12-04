@@ -2,6 +2,9 @@ package halotukozak.mrpc.derive
 
 import language.experimental.captureChecking
 
+// separation checking is off here: `private var pinged` is defined in a class that does not extend `Stateful` or
+// `Mutable` (see CAPTURE_CHECKING.md)
+
 import scala.concurrent.{ExecutionContext, Future}
 
 import halotukozak.mrpc.derive.SampleApi.*

@@ -6,10 +6,11 @@ Capture checking is switched on per file, with
 import language.experimental.captureChecking
 ```
 
-right after the `package` clause, in sources and tests alike. There is no global `-language:experimental.captureChecking`
+right after the `package` clause, in sources and tests alike. Separation checking is switched on the same way, with
+`import language.experimental.separationChecking` next to it (Scala 3.9.0 needs both). There is no global `-language:experimental.captureChecking`
 flag: a file that cannot be checked yet stays out, with a comment at its top saying why, and is listed below.
 
-Checked with the Scala version in `project.scala` (3.9.0-RC4). Every file not listed here has capture checking on.
+Checked with the Scala version in `project.scala` (3.9.0-RC4). Every file not listed here has capture checking and separation checking on.
 
 ## Files without capture checking
 
@@ -43,6 +44,12 @@ Checked with the Scala version in `project.scala` (3.9.0-RC4). Every file not li
 | `test/mrpc/parity/CommonsParitySuite.scala` | [made derivations do not type](#made-derivations-do-not-type) |
 | `test/mrpc/parity/GoldenFixtureSuite.scala` | [made derivations do not type](#made-derivations-do-not-type) |
 | `test/mrpc/transport/InMemoryTransportSuite.scala` | [made derivations do not type](#made-derivations-do-not-type) |
+
+## Files with capture checking but without separation checking
+
+| File | Reason |
+|------|--------|
+| `test/mrpc/derive/LoopbackSuite.scala` | [Mutable variable in a class that is not `Stateful`](#mutable-variable-in-a-class-that-is-not-stateful) |
 
 ## Reasons
 
@@ -94,3 +101,8 @@ Required: halotukozak.made.Done{ ... }
 
 So any capture-checked file that derives RPC metadata, made mirrors or codecs stays out, and so would a user file
 that does. It belongs with the made and mcodec findings (halotukozak-com/made#208, halotukozak-com/mcodec#173).
+
+### Mutable variable in a class that is not `Stateful`
+
+`LoopbackSuite` has `private var pinged: Boolean = false`: `Mutable variable pinged is defined in a class that does not
+extend Stateful or Mutable. The variable needs to be annotated with untrackedCaptures to allow this.`
