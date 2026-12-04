@@ -1,5 +1,7 @@
 package halotukozak.mrpc.derive
 
+import language.experimental.captureChecking
+
 /**
  * Compile-time negative tests. Uses munit's `compileErrors`, which compiles a source string and
  * returns the diagnostics (empty when it compiles). The duplicate-rpcName case is exercised fully by

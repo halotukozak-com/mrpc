@@ -1,6 +1,8 @@
 package halotukozak.mrpc
 package derive
 
+import language.experimental.captureChecking
+
 import halotukozak.mrpc.conv.{AsRaw, AsReal}
 import halotukozak.mrpc.raw.{RawInvocation, RawRpc}
 

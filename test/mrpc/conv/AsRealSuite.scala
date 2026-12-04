@@ -1,5 +1,7 @@
 package halotukozak.mrpc.conv
 
+import language.experimental.captureChecking
+
 import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.parasitic
 import scala.util.{Success, Try}
