@@ -1,7 +1,8 @@
 package halotukozak.mrpc.meta
 
 // capture checking is off here: the made derivations it uses (`Made.derived`, `Done`) inline anonymous
-// `Made.Product` / `Done` / `InputElem` instances that get a capture set and no longer conform (see CAPTURE_CHECKING.md)
+// `Made.Product` / `Done` / `InputElem` instances that get a capture set and no longer conform
+// (see https://github.com/halotukozak-com/mrpc/issues/101)
 
 import halotukozak.mrpc.annotation.{infer, multi, reifyAnnot, reifyName, rpcMethodMetadata}
 import halotukozak.mrpc.derive.SampleApi.SampleApi
