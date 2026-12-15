@@ -1,6 +1,7 @@
 package halotukozak.mrpc.meta
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import halotukozak.mrpc.Fallback
 import halotukozak.mrpc.derive.SampleApi.SampleApi

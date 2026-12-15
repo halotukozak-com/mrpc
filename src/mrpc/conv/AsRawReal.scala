@@ -1,7 +1,8 @@
 package halotukozak.mrpc.conv
 
 // capture checking is off here: the factories return an instance that captures their function or by-name
-// arguments, which cannot be typed as the pure trait type they declare (see CAPTURE_CHECKING.md)
+// arguments, which cannot be typed as the pure trait type they declare
+// (see https://github.com/halotukozak-com/mrpc/issues/98)
 
 /** Combines [[AsRaw]] and [[AsReal]] into a single bidirectional conversion. */
 trait AsRawReal[Raw, Real] extends AsReal[Raw, Real], AsRaw[Raw, Real]

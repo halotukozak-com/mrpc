@@ -2,6 +2,7 @@ package halotukozak.mrpc
 package derive
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import halotukozak.commons.{containsOnly, realCons, Of}
 import halotukozak.made.*

@@ -2,6 +2,7 @@ package halotukozak.mrpc
 package meta
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import halotukozak.made.{Done, Made}
 import halotukozak.mrpc.derive.RpcNames

@@ -1,6 +1,7 @@
 package halotukozak.mrpc.codec
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import halotukozak.mcodec.{Json, MCodec}
 import halotukozak.mrpc.conv.{AsRaw, AsReal}

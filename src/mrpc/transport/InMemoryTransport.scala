@@ -1,6 +1,7 @@
 package halotukozak.mrpc.transport
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import scala.concurrent.Future
 

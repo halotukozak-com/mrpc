@@ -1,6 +1,7 @@
 package halotukozak.mrpc.conv
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.parasitic

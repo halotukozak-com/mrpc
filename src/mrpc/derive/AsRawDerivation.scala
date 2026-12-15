@@ -2,7 +2,8 @@ package halotukozak.mrpc
 package derive
 
 // capture checking is off here: the factories return an instance that captures their function or by-name
-// arguments, which cannot be typed as the pure trait type they declare (see CAPTURE_CHECKING.md)
+// arguments, which cannot be typed as the pure trait type they declare
+// (see https://github.com/halotukozak-com/mrpc/issues/98)
 
 import halotukozak.commons.{containsOnly, realCons, Of}
 import halotukozak.made.{Done, DoneOperation}
