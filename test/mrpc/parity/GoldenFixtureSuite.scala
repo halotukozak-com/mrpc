@@ -2,6 +2,9 @@
 
 package halotukozak.mrpc.parity
 
+// capture checking is off here: the made derivations it uses (`Made.derived`, `Done`) inline anonymous
+// `Made.Product` / `Done` / `InputElem` instances that get a capture set and no longer conform (see CAPTURE_CHECKING.md)
+
 import scala.concurrent.{ExecutionContext, Future}
 import scala.io.Source
 

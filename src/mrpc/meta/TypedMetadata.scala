@@ -1,5 +1,7 @@
 package halotukozak.mrpc.meta
 
+import language.experimental.captureChecking
+
 /**
  * The phantom base of every user metadata class, mirroring commons `metadata.scala:319`'s
  * `TypedMetadata[T]`.

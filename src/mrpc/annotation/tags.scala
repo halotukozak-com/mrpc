@@ -1,5 +1,7 @@
 package halotukozak.mrpc.annotation
 
+import language.experimental.captureChecking
+
 import halotukozak.made.annotation.MetaAnnotation
 
 /** Base for all RPC tag annotations. Mirrors commons `RpcTag`; the commons base-trait hierarchy is otherwise dropped. */

@@ -1,5 +1,7 @@
 package halotukozak.mrpc.meta
 
+import language.experimental.captureChecking
+
 import halotukozak.mrpc.Fallback
 import halotukozak.mrpc.derive.SampleApi.SampleApi
 

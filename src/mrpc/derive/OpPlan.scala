@@ -1,6 +1,8 @@
 package halotukozak.mrpc
 package derive
 
+import language.experimental.captureChecking
+
 import halotukozak.commons.{containsOnly, realCons, Of}
 import halotukozak.made.*
 

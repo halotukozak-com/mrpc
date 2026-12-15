@@ -1,5 +1,7 @@
 package halotukozak.mrpc.raw
 
+import language.experimental.captureChecking
+
 import scala.concurrent.Future
 
 /**

@@ -1,5 +1,7 @@
 package halotukozak.mrpc.transport
 
+import language.experimental.captureChecking
+
 import scala.concurrent.Future
 
 import halotukozak.mrpc.raw.{RawInvocation, RawRpc}

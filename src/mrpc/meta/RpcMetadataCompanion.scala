@@ -1,6 +1,8 @@
 package halotukozak.mrpc
 package meta
 
+import language.experimental.captureChecking
+
 import halotukozak.made.{Done, Made}
 import halotukozak.mrpc.derive.RpcNames
 import halotukozak.commons.containsOnly
