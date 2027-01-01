@@ -10,7 +10,7 @@
 
 //> using options -deprecation -feature -new-syntax -unchecked
 //> using options -language:noAutoTupling
-//> using options -Ycheck:macros
+//> using options -Xcheck-macros -Ycheck:macros
 //> using options -Ycheck:all
 //> using options -Yexplicit-nulls
 // -Wsafe-init is disabled: the checker never terminates on this codebase's
