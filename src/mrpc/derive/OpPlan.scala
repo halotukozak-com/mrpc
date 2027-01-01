@@ -26,6 +26,10 @@ private[derive] enum EncodingTag:
 
 @publicInBinary private[derive] object EncodingTag
 
+// Inline with plain concatenation: compiletime.error only accepts a string that folds to a literal.
+inline private[derive] def noTagSelectionBranch(inline annot: String): String =
+  annot + " has no effect: mrpc's fixed fire/call/get RawRpc has no tag-selection branch to steer. Remove the annotation."
+
 private[derive] sealed trait ParamPlan:
   type Label <: String
   type ParamType
@@ -43,9 +47,13 @@ object ParamPlan:
     // type is abstract vs. concrete isn't a named member to pattern-match on, so this stays reflect-API.
     Expr(TypeRepr.of[T].typeSymbol.isAbstractType)
 
+  // @tagged has no branch to steer under the fixed fire/call/get RawRpc (D9), so reject rather than
+  // silently ignore it (D10). `tagged[?]` matches any instantiation despite tagged being invariant.
   transparent inline private def encodingOf(ie: InputElem): EncodingTag =
-    inline if ie.hasAnnotation[halotukozak.mrpc.annotation.verbatim] && isRawCarrier[ie.Type]
-    then EncodingTag.Verbatim
+    inline if ie.hasAnnotation[halotukozak.mrpc.annotation.tagged[?]] then
+      compiletime.error(noTagSelectionBranch("@tagged"))
+    else inline if ie.hasAnnotation[halotukozak.mrpc.annotation.verbatim] && isRawCarrier[ie.Type] then
+      EncodingTag.Verbatim
     else EncodingTag.Encoded
 
   inline def apply(ie: InputElem, encodingTag: EncodingTag)
@@ -89,7 +97,9 @@ object OpPlan:
     case _ => ArityTag.Get[Output]
 
   transparent inline def materialize[Name <: String](op: DoneOperation): OpPlan =
-    build[op.type, Name, op.Label, op.ParamLists](arityOf[op.OutputType], buildParams(op.inputElems))
+    inline if op.hasAnnotation[halotukozak.mrpc.annotation.tagged[?]] then
+      compiletime.error(noTagSelectionBranch("@tagged"))
+    else build[op.type, Name, op.Label, op.ParamLists](arityOf[op.OutputType], buildParams(op.inputElems))
 
   transparent inline def build[Op <: DoneOperation, Name <: String, label <: String, Lists <: Tuple](
     arity: ArityTag,
@@ -121,8 +131,13 @@ object OpPlan:
         )
 
 object Plans:
+  // @methodTag/@paramTag are conventionally declared on the trait (see AnnotationCaptureSuite).
   transparent inline def materialize[T: {Done.Of as done}](names: Tuple)(using names.type containsOnly String): Tuple =
-    buildAll[names.type](done.operations)
+    inline if done.hasAnnotation[halotukozak.mrpc.annotation.methodTag[?]] then
+      compiletime.error(noTagSelectionBranch("@methodTag"))
+    else inline if done.hasAnnotation[halotukozak.mrpc.annotation.paramTag[?]] then
+      compiletime.error(noTagSelectionBranch("@paramTag"))
+    else buildAll[names.type](done.operations)
 
   transparent inline private def buildAll[Names <: Tuple: Of[String]](
     operations: Tuple,
