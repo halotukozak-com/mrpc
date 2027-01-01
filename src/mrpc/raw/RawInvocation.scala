@@ -1,6 +1,7 @@
 package halotukozak.mrpc.raw
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 /**
  * A single raw invocation: resolved rpc name + per-param-list raw arguments + call metadata.

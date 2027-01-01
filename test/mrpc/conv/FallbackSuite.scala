@@ -1,6 +1,7 @@
 package halotukozak.mrpc.conv
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import halotukozak.mrpc.Fallback
 

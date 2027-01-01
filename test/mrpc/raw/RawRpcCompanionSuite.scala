@@ -1,6 +1,7 @@
 package halotukozak.mrpc.raw
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import halotukozak.mrpc.conv.{AsRaw, AsReal}
 

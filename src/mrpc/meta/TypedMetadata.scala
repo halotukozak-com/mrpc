@@ -1,6 +1,7 @@
 package halotukozak.mrpc.meta
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 /**
  * The phantom base of every user metadata class, mirroring commons `metadata.scala:319`'s

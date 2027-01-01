@@ -1,6 +1,7 @@
 package halotukozak.mrpc.conv
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 class AsRawRealSuite extends munit.FunSuite:
   test("identity AsRawReal resolves without ambiguity and round-trips"):

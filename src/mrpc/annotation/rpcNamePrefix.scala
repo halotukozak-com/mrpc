@@ -2,6 +2,7 @@ package halotukozak.mrpc
 package annotation
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import halotukozak.made.annotation.MetaAnnotation
 

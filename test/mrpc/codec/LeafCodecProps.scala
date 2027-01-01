@@ -1,6 +1,7 @@
 package halotukozak.mrpc.codec
 
 import language.experimental.captureChecking
+import language.experimental.separationChecking
 
 import org.scalacheck.{Arbitrary, Gen}
 import org.scalacheck.Prop.forAll
