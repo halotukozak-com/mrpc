@@ -1,5 +1,7 @@
 package halotukozak.mrpc.conv
 
+import language.experimental.captureChecking
+
 import org.scalacheck.Prop.forAll
 
 class ConvRoundTripProps extends munit.ScalaCheckSuite:

@@ -1,5 +1,7 @@
 package halotukozak.mrpc.annotation
 
+import language.experimental.captureChecking
+
 import halotukozak.made.annotation.MetaAnnotation
 
 /** Single-value arity marker. Mirrors commons `single`. */

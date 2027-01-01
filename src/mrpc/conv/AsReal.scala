@@ -1,5 +1,8 @@
 package halotukozak.mrpc.conv
 
+// capture checking is off here: the factories return an instance that captures their function or by-name
+// arguments, which cannot be typed as the pure trait type they declare (see CAPTURE_CHECKING.md)
+
 import halotukozak.mrpc.Fallback
 
 import scala.concurrent.{ExecutionContext, Future}

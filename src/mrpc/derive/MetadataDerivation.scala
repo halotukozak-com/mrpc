@@ -1,6 +1,9 @@
 package halotukozak.mrpc
 package derive
 
+// capture checking is off here: the `new Trait` overriding the `containsOnly` given gets the by-name type
+// `-> Ops containsOnly DoneOperation`, which is rejected as not a stable, immutable value (see CAPTURE_CHECKING.md)
+
 import halotukozak.commons.*
 import halotukozak.made.*
 

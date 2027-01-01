@@ -1,5 +1,7 @@
 package halotukozak.mrpc.derive
 
+import language.experimental.captureChecking
+
 import halotukozak.mrpc.UnionSafeCompare
 
 /**

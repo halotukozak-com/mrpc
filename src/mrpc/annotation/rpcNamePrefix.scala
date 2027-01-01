@@ -1,6 +1,8 @@
 package halotukozak.mrpc
 package annotation
 
+import language.experimental.captureChecking
+
 import halotukozak.made.annotation.MetaAnnotation
 
 import scala.quoted.{Expr, FromExpr, Quotes}

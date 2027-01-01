@@ -1,5 +1,7 @@
 package halotukozak.mrpc.raw
 
+import language.experimental.captureChecking
+
 class RawInvocationSuite extends munit.FunSuite:
 
   test("constructs with all three fields and exposes them"):

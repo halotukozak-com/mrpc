@@ -1,5 +1,7 @@
 package halotukozak.mrpc.derive
 
+import language.experimental.captureChecking
+
 import scala.concurrent.{ExecutionContext, Future}
 
 import halotukozak.mcodec.Json

@@ -1,5 +1,7 @@
 package halotukozak.mrpc.conv
 
+import language.experimental.captureChecking
+
 class AsRawRealSuite extends munit.FunSuite:
   test("identity AsRawReal resolves without ambiguity and round-trips"):
     val instance = summon[AsRawReal[Int, Int]]

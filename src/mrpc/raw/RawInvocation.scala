@@ -1,5 +1,7 @@
 package halotukozak.mrpc.raw
 
+import language.experimental.captureChecking
+
 /**
  * A single raw invocation: resolved rpc name + per-param-list raw arguments + call metadata.
  * `args` is nested (List[List[Raw]]) so each inner list is one parameter list, aligning with
